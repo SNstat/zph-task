@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kviz</title>
+    <link rel="stylesheet" href="../assets/styles/style.css">
+    <link rel="icon" type="image/x-icon" href="../assets/img/miscelaneous/icon.ico">
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/scripts.js"></script>
+    <style>
+  
+    .quiz-container {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 19px;
+      padding: 2em;
+      background-color: rgb(236, 236, 236);
+      border-radius: 20px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    #vrijeme {
+      float: right;
+    }
+
+    .choices {
+      display: flex;
+    }
+    
+    .choice {
+      font-size: 19px;
+      display: block;
+      margin: 5px 5px;
+      padding: .5em .75em;
+      background-color: #0ac275;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    
+    .choice:hover {
+      background-color: #077547;
+    }
+
+    #slika-pitanja {
+      float: right;
+    }
+
+  .progress-container {
+    height: 0.8rem;
+    width: 100%;
+    margin-top: 30px;
+    border-radius: 0.4rem;
+
+    background: #ffffff;
+  }
+
+  .progress-container .progress {
+    height: 100%;
+    width: 0;
+    border-radius: 0.4rem;
+
+    background: #0ac275;
+
+    transition: width 0.4s ease;
+  }
+
+  #refresh-quiz {
+    font-size: 35px;
+    margin: 10px;
+    padding: 9px 43%;
+    background-color: #0ac275;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  #refresh-quiz:hover {
+    background-color: #077547;
+  }
+        
+    </style>
+</head>
+<body>
+    <div class="main">
+        <custom-header></custom-header>
+        <custom-navbar></custom-navbar>
+
+        <div class="container">
+            <img src="../assets/img/kviz/main.png" alt="under-header-img" id="under-header-img">
+            <div class="header-white-box">Kviz o zaštićenim područjima Hrvatske</div>
+          </div>
+
+
+        <div class="div-container">
+            <div class="div-left">
+                    <div class="quiz-container">
+                      <div id="vrijeme">00:00</div>
+                      <h1 id="redni" style="font-size: 28px;">1. pitanje</h1>
+                      <div class="question">
+                        <p id="question-text"></p>
+                        <div class="choices">
+                          <button class="choice" onclick="provjeri(0)"></button>
+                          <button class="choice" onclick="provjeri(1)"></button>
+                          <button class="choice" onclick="provjeri(2)"></button>
+                        </div>
+                        
+                        <b><p id="feedback"></p></b>
+
+                        <div class="progress-container">
+                            <div class="progress"></div>
+                          </div>
+                      </div>
+                  
+                    </div>
+            </div>
+            <div class="div-right">
+                
+                <img src="" alt="" id="slika-pitanja" style="width: 100%;">
+            </div>
+        </div>
+    </div>
+    <custom-footer></custom-footer>
+
+    <script>
+
+      //pitanja
+
+      const questions = [
+        {
+          question: "Koji je najveći nacionalni park u Hrvatskoj?",
+          choices: ["Plitvička jezera", "Risnjak", "Brijuni"],
+          correct: 0,
+          image: "../assets/img/kviz/img1.jpg"
+        },
+        {
+          question: "Koje godine je park prirode Kopački rit proglašen zaštićenim područjem?",
+          choices: ["1967", "1984", "1996"],
+          correct: 2,
+          image: "../assets/img/kviz/img2.jpg"
+        },
+        {
+          question: "Koja je vrsta biljaka karakteristična za zaštićeno područje Biokova?",
+          choices: ["Borovnica", "Smilje", "Velebitski planinski zvončić"],
+          correct: 2,
+          image: "../assets/img/kviz/img3.jpg"
+        },
+        {
+          question: "Koliko je nacionalnih parkova u Hrvatskoj?",
+          choices: ["7", "10", "14"],
+          correct: 1,
+          image: "../assets/img/kviz/img4.jpg"
+        },
+        {
+          question: "Gdje se nalazi park prirode Vransko jezero?",
+          choices: ["Slavonija", "Dalmacija", "Istra"],
+          correct: 1,
+          image: "../assets/img/kviz/img5.jpg"
+        },
+        {
+          question: "Koja vrsta divljači je posebno zaštićena u parku prirode Lonjsko polje?",
+          choices: ["Jelen", "Vuk", "Bijela roda"],
+          correct: 1,
+          image: "../assets/img/kviz/img6.jpg"
+        },
+        {
+          question: "Koja planina u Hrvatskoj ima status parka prirode?",
+          choices: ["Učka", "Medvednica", "Velebit"],
+          correct: 1,
+          image: "../assets/img/kviz/img7.jpg"
+        },
+        {
+          question: "Koliko je UNESCO-ova svjetske baštine u Hrvatskoj povezano s prirodom?",
+          choices: ["1", "2", "3"],
+          correct: 1,
+          image: "../assets/img/kviz/img8.png"
+        },
+        {
+          question: "Koje jezero je najveće u nacionalnom parku Plitvička jezera?",
+          choices: ["Kozjak", "Prošćansko", "Jezero Kukljica"],
+          correct: 0,
+          image: "../assets/img/kviz/img9.jpg"
+        },
+        {
+          question: "Koja endemska vrsta ptice nastanjuje otoke Kornate?",
+          choices: ["Bjeloglavi sup", "Mala ušara", "Žličarka"],
+          correct: 0,
+          image: "../assets/img/kviz/img10.jpg"
+        },
+      ];
+
+
+      //inicijalizacija varijabli
+
+      let timer;
+      let minute = 0;
+      let sekunde = 0;
+
+      let currentQuestion = 0;
+      let correctAnswers = 0;
+
+
+
+      //stvaranje slučajnog redoslijeda
+
+      function shuffleArray(array) {
+          for (let i = array.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [array[i], array[j]] = [array[j], array[i]];
+          }
+      }
+
+      const numbers = Array.from({ length: 10 }, (_, index) => index);
+      shuffleArray(numbers);
+
+
+      //logika kviza
+
+      function prikaziBlok() {
+        const questionText = document.getElementById("question-text");
+        questionText.textContent = questions[numbers[currentQuestion]].question;
+
+        document.getElementById("slika-pitanja").src = questions[numbers[currentQuestion]].image;
+
+        const choices = document.querySelectorAll(".choice");
+        choices.forEach((choice, index) => {
+          choice.textContent = questions[numbers[currentQuestion]].choices[index];
+        });
+
+        const feedback = document.getElementById("feedback");
+        feedback.textContent = "";
+      }
+
+      function provjeri(selected) {
+        const feedback = document.getElementById("feedback");
+        if (selected === questions[numbers[currentQuestion]].correct) {
+          feedback.style.color = "#0ac275";
+          feedback.textContent = "Točno!";
+          correctAnswers++;
+        } else {
+          feedback.style.color = "#878787";
+          feedback.textContent = "Netočno!";
+        }
+
+        setTimeout(() => {
+          currentQuestion++;
+
+          if (currentQuestion < questions.length) {
+            prikaziBlok();
+            changeProgress(currentQuestion*10);
+            document.getElementById("redni").innerHTML = (currentQuestion + 1) + ". pitanje";
+          } else {
+            changeProgress(100);
+            const quizContainer = document.querySelector(".quiz-container");
+            startStop();
+            quizContainer.innerHTML = `<h3 align="center">Rezultat:</h3><p>Točno ste odgovorili <b>${correctAnswers}</b> od <b>${questions.length}</b> pitanja unutar <b>${minute}</b> minuta i <b>${sekunde}</b> sekundi! <i>(${correctAnswers*10}%)</i></p><br><a href="#" id="refresh-quiz" onclick="location.reload()"><b>↺</b></a>`;
+            document.getElementById("slika-pitanja").src = "../assets/img/kviz/kraj.png";
+          }
+        }, 1000);
+      }
+
+
+      //funkcije koje se izvršavaju onload
+      prikaziBlok();
+      startStop();
+
+
+      //progress bar funkcije
+      const progressbar = document.querySelector(".progress");
+
+      const changeProgress = (progress) => {
+        progressbar.style.width = `${progress}%`;
+      };
+
+
+
+      //funkcije za štopericu
+      function updateStopwatch() {
+        sekunde++;
+        if (sekunde === 60) {
+          sekunde = 0;
+          minute++;
+        }
+
+        const displayminute = minute < 10 ? `0${minute}` : minute;
+        const displaysekunde = sekunde < 10 ? `0${sekunde}` : sekunde;
+
+        document.getElementById("vrijeme").innerText = `${displayminute}:${displaysekunde}`;
+      }
+
+      function startStop() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        } else {
+          timer = setInterval(updateStopwatch, 1000);
+        }
+      }
+
+      function reset() {
+        clearInterval(timer);
+        timer = null;
+
+        minute = 0;
+        sekunde = 0;
+
+        document.getElementById("vrijeme").innerText = '00:00';
+      }
+
+
+
+        </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt</title>
+    <link rel="stylesheet" href="../assets/styles/style.css">
+    <link rel="icon" type="image/x-icon" href="../assets/img/miscelaneous/icon.ico">
+    <script src="../scripts/main.js"></script>
+    
+    <style>
+
+
+@import url(https://fonts.googleapis.com/css?family=Montserrat:400,700);
+
+.form-div {
+  background:rgb(255, 255, 255);
+  padding: 100px;
+  padding-top: 30px;
+  padding-bottom: 0;
+
+  position: absolute;
+  top: 24%;
+  left: 33.5%;
+}
+form {
+  max-width:420px;
+  margin:50px auto;
+}
+
+.feedback-input {
+  color:rgb(0, 0, 0);
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight:500;
+  font-size: 18px;
+  border-radius: 5px;
+  line-height: 22px;
+  background-color: transparent;
+  border:2px solid #0ac275;
+  transition: all 0.3s;
+  padding: 13px;
+  margin-bottom: 15px;
+  width:100%;
+  box-sizing: border-box;
+  outline:0;
+}
+
+.feedback-input:focus { border:2px solid #0ac275; }
+
+textarea {
+  height: 150px;
+  line-height: 150%;
+  resize:vertical;
+}
+
+[type="submit"] {
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  width: 100%;
+  background:#0ac275;
+  border-radius:5px;
+  border:0;
+  cursor:pointer;
+  color:white;
+  font-size:24px;
+  padding-top:10px;
+  padding-bottom:10px;
+  transition: all 0.3s;
+  margin-top:-4px;
+  font-weight:700;
+}
+[type="submit"]:hover { background:#0ac275; }
+  
+
+    </style>
+</head>
+<body>
+  <div class="main">
+
+    <custom-header></custom-header>
+    <custom-navbar></custom-navbar>
+
+    <img src="../assets/img/kontakt/contact.jpg" alt="under-header-img" id="under-header-img">
+
+
+    <div class="form-div">
+      <form id="contactForm" method="POST" > <!--action="/scripts/sendmail.php"-->
+        <h2 style="margin-left: 38%; margin-bottom: 50px;">Kontakt</h2>
+        <p>Hvala vam što ste posjetili našu web stranicu! Cijenimo vašu zainteresiranost i želimo vam pružiti najbolje moguće iskustvo. Ako imate bilo kakva pitanja, komentare ili prijedloge, slobodno nam se obratite putem donjeg obrasca.</p>   
+        <br>
+        <input id="name" name="name" type="text" class="feedback-input" placeholder="Ime i prezime" />   
+        <input id="email" name="email" type="text" class="feedback-input" placeholder="Email adresa" />
+        <textarea id="text" name="message" class="feedback-input" placeholder="Komentar"></textarea>
+        <input type="submit" value="POŠALJI" onclick="submit()"/>
+      </form>
+    </div>
+
+  </div>
+
+  <custom-footer></custom-footer>
+
+  <script src="../scripts/scripts.js"></script>
+  <script>
+    
+    let loginForm = document.getElementById("contactForm");
+
+    let name = document.getElementById("name");
+    let email = document.getElementById("email");
+    let text = document.getElementById("message");
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      
+      alert("Ime i prezime: " + name.value);
+      alert("Email adresa: " + email.value);
+      alert("Komentar: " + text.value);
+    });
+    
+  </script>
+</body>
+</html>

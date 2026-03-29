@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaštićene životinjske vrste</title>
+    <link rel="stylesheet" href="../assets/styles/style.css">
+    <link rel="icon" type="image/x-icon" href="../assets/img/miscelaneous/icon.ico">
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/scripts.js"></script>
+
+
+    <style>
+
+      #bug1 {
+        z-index: 1;
+
+        position: absolute;
+        transform: translate(-50%, -50%);
+        transition: transform 0.3s ease-in-out;
+      }
+
+      #bug2 {
+        z-index: 2;
+
+        position: absolute;
+        transform: translate(-50%, -50%);
+        transition: transform 0.1s ease-in-out;
+      }
+
+
+
+      .btn-slideshow {
+        font-size: 30px;
+        display: block;
+        margin: 5px 5px;
+        padding: 8px 14px;
+        background-color: #0ac275;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 5px;
+        margin-top: 20%;
+      }
+      
+      .btn-slideshow:hover {
+        background-color: #077547;
+      }
+
+    </style>
+
+</head>
+<body>
+<img src="../assets/img/zasticene-zivotinjske-vrste/kukac01.png" alt="Kukac" id="bug1">
+<img src="../assets/img/zasticene-zivotinjske-vrste/kukac02.png" alt="Kukac" id="bug2">
+
+  <div class="main">
+
+    <custom-header></custom-header>
+    <custom-navbar></custom-navbar>
+
+    <div class="container">
+      <img src="../assets/img/zasticene-zivotinjske-vrste/bug2.jpg" alt="under-header-img" id="under-header-img">
+      <div class="header-white-box">Zaštićene životinjske vrste</div>
+    </div>
+
+    <div class="div-container">
+      <div class="div-right">
+        <h3>Zaštićene životinjske vrste</h3>
+        <p>U Hrvatskoj se nalazi veliki broj zaštićenih životinjskih vrsta, što odražava bogatstvo biološke raznolikosti zemlje. Ovi zaštićeni organizmi igraju ključnu ulogu u očuvanju ekosustava i predstavljaju važan dio prirodne baštine Hrvatske.
+
+          Jedna od najpoznatijih zaštićenih životinjskih vrsta u Hrvatskoj je ris. Ova divlja mačka sa karakterističnim dugim šapama i kratkim repom naseljava planinske regije kao što su Gorski kotar i Velebit. Ris je strogo zaštićen zbog svoje ugroženosti i izuzetne važnosti za očuvanje prirodne ravnoteže.
+          
+          Hrvatska je dom za nekoliko mjesta koji su staništa <b>čovječje ribice</b>, a najpoznatiji među njima je Postojna jama u Istri. Ove male vodozemce odlikuju duguljasto tijelo, blijedo roza do bijela boja i karakteristične vanjske škrge.</p>
+      </div>
+
+    <div class="div-left">
+      <img src="../assets/img/zasticene-zivotinjske-vrste/kuterevo.jpg" alt="" style="width: 90%;">  
+    </div>
+
+    </div>
+
+    <div class="div-container">
+      <div class="div-left">
+        <p>            <b>Bjeloglavi sup</b> također je zaštićena vrsta koja se može pronaći duž hrvatske obale. Ova ptica grabljivica s rasponom krila od oko tri metra zbog gubitka staništaim je populacija znatno smanjena, pa je njihova zaštita iznimno važna.
+
+<br>
+<br>
+          <b>Sredozemna medvjedica</b> je jedna od najugroženijih vrsta sisavaca na svijetu i rijedak stanovnik Sredozemnog mora. Prepoznatljiva je po svojoj tamno smeđoj do crnoj dlaci i velikom tijelu koje može doseći dužinu od 2 do 3 metra. Gubitak staništa, prekomjerni ribolov, onečišćenje mora i narušavanje prirodnog okoliša predstavljaju glavne prijetnje sredozemnoj medvjedici.</p>
+      </p>
+      <a href="https://croatia.hr/hr-hr/priroda/zasticene-zivotinje-u-hrvatskoj"><button class="img-btn-center btn-center" role="button">VIŠE</button></a>
+
+      </div>
+
+    <div class="div-left">
+      <button style="float: left;" onclick="FunctionBtn1()" class="btn-slideshow"><</button>
+      <img src="../assets/img/zasticene-zivotinjske-vrste/slideshow/img1.jpg" alt="slika" id="img" style="width: 70%; margin-left: 4%; max-height: 500px;">
+      <button style="float: right;" onclick="FunctionBtn2()" class="btn-slideshow">></button>
+    </div>
+    </div>
+
+  </div>
+
+  <custom-footer></custom-footer>
+
+  <script>
+
+    //lebdeci kukci
+    document.addEventListener("DOMContentLoaded", function() {
+      const bug1 = document.getElementById("bug1");
+      const bug2 = document.getElementById("bug2");
+
+      function moveBug(bug, cursorX, cursorY) {
+        const jumpChance = 0.03;
+        const jumpDistance = 100;
+
+        if (Math.random() < jumpChance) {
+          const jumpX = Math.random() * window.innerWidth;
+          const jumpY = Math.random() * window.innerHeight;
+          const jumpRotation = Math.random() * 360;
+          bug.style.transform = `translate(${jumpX}px, ${jumpY}px) rotate(${jumpRotation}deg)`;
+        } else {
+          const newRotation = Math.random() * 360; 
+          const offsetX = (Math.random() - 0.5) * 20;
+          const offsetY = (Math.random() - 0.5) * 20;
+          bug.style.transform = `translate(${cursorX + offsetX}px, ${cursorY + offsetY}px) rotate(${newRotation}deg)`;
+        }
+      }
+
+      document.addEventListener("mousemove", function(event) {
+        const cursorX = event.clientX;
+        const cursorY = event.clientY;
+
+        moveBug(bug1, cursorX, cursorY);
+        moveBug(bug2);
+      });
+    });
+
+
+
+
+
+
+    //slideshow
+
+    var counter = 1;
+
+    function FunctionBtn1() {
+        counter--;
+        if (counter == 0) {
+            counter = 6;
+        }
+        SlideShow();
+    }
+
+    function FunctionBtn2() {
+        counter++;
+        if (counter == 7) {
+            counter = 1;
+        }
+        SlideShow();
+    }
+
+    function SlideShow() {
+        var src = "";
+
+        src = "../assets/img/zasticene-zivotinjske-vrste/slideshow/img" + counter + ".jpg";
+
+        document.getElementById('img').src = src;
+    }
+  </script>
+
+</body>
+</html>

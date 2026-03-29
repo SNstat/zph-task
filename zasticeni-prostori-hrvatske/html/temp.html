@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaštićene biljne vrste</title>
+    <link rel="stylesheet" href="../assets/styles/style.css">
+    <link rel="icon" type="image/x-icon" href="../assets/img/miscelaneous/icon.ico">
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/scripts.js"></script>
+</head>
+<body>
+    <div class="main">
+
+      <custom-header></custom-header>
+      <custom-navbar></custom-navbar>
+
+      <div class="container">
+        <img src="../assets/img/kviz/kviz.jpg" alt="under-header-img" id="under-header-img">
+        <div class="header-white-box">Kviz o zaštićenim područjima Hrvatske</div>
+      </div>
+
+      <div id="pitanje" hidden="model.aktivno_pitanje == 10">
+
+        <article>
+            Redni broj: <span id="rbr"></span>
+            Redni broj: <span id="rbr"></span>
+            <img src=""/>
+            <form id="odgovoriForm">
+                <input type="radio" name="odgovor" id="odgovorA">
+                <label for="odgovorA">Odgovor A</label><br>
+                <input type="radio" name="odgovor" id="odgovorB">
+                <label for="odgovorB">Odgovor B</label><br>
+                <input type="radio" name="odgovor" id="odgovorC">
+                <label for="odgovorC">Odgovor C</label><br>
+            </form>
+        </article>
+
+        <div id="navigation">
+            Aktivno pitanje: <span id="aktivno_pitanje">XXX</span>
+            <button onclick="slijedecePitanje()">Dalje</button>
+        </div>
+      </div>
+      <div id="rezultat" hidden="model.aktivno_pitanje < 10">
+
+      </div>
+
+    </div>
+
+    <custom-footer></custom-footer>
+
+<script>
+
+// model podataka:
+// kviz - niz pitanja - rbr, tekst, slika, mogući odgovori i jedan točan odgovor; rezultat
+
+// implementacija: 
+// stranica = kviz; div = aktivno pitanje; kraj = div; navigacija - gumbi, aktivno pitanje, progress bar
+
+class Pitanje {
+    constructor(rbr, tekst, slika, odgovori, tocan_odgovor){
+        this.rbr = rbr;
+        this.slika = slika;
+        this.odgovori = odgovori;
+        this.tocan_odgovor = tocan_odgovor;
+    }
+}
+
+class Model {
+    constructor() {
+        this.pitanja = [];
+        this.rezultat = null;
+        this.aktivno_pitanje = null;
+    }
+}
+
+var model = new Model();
+
+model.pitanja.push(new Pitanje(1, 'tekst 1', 'assets/pitanje/1.jpg', ['odgovor A', 'odgovor B', 'odgovor C'], 2));
+// model.pitanja.push(new Pitanje(2));
+// model.pitanja.push(new Pitanje(3));
+// model.pitanja.push(new Pitanje(4));
+// model.pitanja.push(new Pitanje(5));
+// model.pitanja.push(new Pitanje(6));
+// model.pitanja.push(new Pitanje(7));
+// model.pitanja.push(new Pitanje(8));
+// model.pitanja.push(new Pitanje(9));
+// model.pitanja.push(new Pitanje(10));
+
+function slijedecePitanje() {
+
+    if (this.model.aktivno_pitanje > 0) {
+        // figure out which radio button value is selected, and if it's equal to model.pitanje.tocan_odgovor
+        this.model.rezultat++;
+    }
+
+    this.model.aktivno_pitanje++;
+
+    var pitanje = this.model.pitanja[this.model.aktivno_pitanje];
+
+    this.getElement("rbr").innerttext = pitanje.tekst;
+    this.getElement("rbr").innerttext = pitanje.tekst;
+    this.getElement("slika").src = pitanje.slika;
+    this.getElement("rbr").innerttext = pitanje.tekst;
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,433 @@
+body {
+    background-color:#212121;
+    width: 100%;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body, .main {
+    height: 100%;
+    min-height: 100% !important;
+}
+
+.main {
+    width: 66%;
+    height:max-content;
+    margin-left: 17%;
+    margin-right: 17%;
+    background-color: rgb(255, 255, 255);
+}
+
+#header-div {
+    background-image: url('../img/miscelaneous/leaves.png');
+    background-repeat: repeat-x;
+    height: 100px;
+}
+
+figure {
+  text-align: center;
+}
+
+figcaption {
+  font-size: medium;
+  font-style: italic;
+}
+
+#header {
+    color: #303030;
+    text-align: center;
+    top: 13%;
+    position: relative;
+}
+
+#header-paragraph {
+    color: #303030;
+    text-align: center;
+    font-style: italic;
+    font-size: large;
+    font-weight: 600;
+    margin-bottom: 25px;
+    margin-top: 10px;
+}
+
+#header-img {
+    position: absolute;
+    top: 2.2%;
+    right: 16.7%;
+    
+    margin: 6px;
+    width: 4.5%;
+
+    
+    display: block;
+}
+
+.divider {
+  display: block;
+  width: 100%;
+  margin-top: 50px;
+}
+
+
+#under-header-img {
+    width: 100%;
+}
+
+/*
+.div-img-text {
+  font-size: medium;
+  position: absolute;
+  left: 29%;
+  top: 34%;
+  color: white;
+  text-align: center;
+}
+*/
+
+
+/* KLASE ZA GUMBE */
+
+.btn-center {
+  margin-top: 5%;
+  margin-left: 40%;
+}
+
+.img-btn-center {
+  align-items: center;
+  background-color: #0ac275;
+  border: 0;
+  border-radius: 100px;
+  box-sizing: border-box;
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: -apple-system, system-ui, system-ui, "Segoe UI", Roboto, "Helvetica Neue", "Fira Sans", Ubuntu, Oxygen, "Oxygen Sans", Cantarell, "Droid Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Lucida Grande", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  justify-content: center;
+  line-height: 20px;
+  max-width: 480px;
+  min-height: 40px;
+  min-width: 0px;
+  overflow: hidden;
+  padding: 0px;
+  padding-left: 20px;
+  padding-right: 20px;
+  text-align: center;
+  touch-action: manipulation;
+  transition: background-color 0.167s cubic-bezier(0.4, 0, 0.2, 1) 0s, box-shadow 0.167s cubic-bezier(0.4, 0, 0.2, 1) 0s, color 0.167s cubic-bezier(0.4, 0, 0.2, 1) 0s;
+  user-select: none;
+  -webkit-user-select: none;
+  vertical-align: middle;
+}
+
+.img-btn-center:hover,
+.img-btn-center:focus { 
+  background-color: #189e66;
+  color: #ffffff;
+}
+
+.img-btn-center:active {
+  background: #093b24;
+  color: rgb(255, 255, 255, .7);
+}
+
+.img-btn-center:disabled { 
+  cursor: not-allowed;
+  background: rgba(0, 0, 0, .08);
+  color: rgba(0, 0, 0, .3);
+}
+
+
+/* ORGANIZACIJSKE KLASE */
+
+.div-left {
+    width: 40%;
+    margin: 5%;
+    float: left;
+}
+
+.div-right {
+    width: 40%;
+    margin: 5%;
+    float: right;
+}
+
+.div-container {
+  display:table;
+  font-size: 17px;
+  overflow: visible;
+}
+
+.spacer {
+  height: 30px;
+}
+
+.spacerX2 {
+  height: 60px;
+}
+
+.footer {
+  padding: 1%;
+  color: #c5c5c5;
+  font-size: 13px;
+  height: 4%;
+  width: 64%;
+  margin-left: 17%;
+  background-color: #303030;
+}
+
+/* STILIZIRANE KLASE */
+
+.list {
+  display: list-item;
+  line-height: 13px;
+}
+
+.pp-img {
+  width: 100%;
+  margin-top: 50px;
+}
+
+hr {
+  width: 90%;
+  margin: auto;
+}
+
+h2 {
+  margin: 10px;
+  margin-top: 40px;
+  margin-left: 40px;
+}
+
+ol {
+  list-style:disc;
+  clear: both;
+}
+
+.pp-li {
+  display: list-item;
+}
+
+.gray-box {
+  margin-top: 15px;
+  background-color: rgb(231, 231, 231);
+  padding: 20px;
+}
+
+.pure-text {
+  margin-left: 10%;
+  margin-right: 10%;
+}
+
+.map-np {
+  
+  width: 45%;
+  margin-right: 60px;
+  margin-top: 75px;
+  float: right;
+}
+
+.np-logo-img {
+  margin: 30px;
+  width: 35%;
+}
+
+.img-desc {
+  font-size: 15px;
+  font-style: italic;
+}
+
+.author-desc {
+  margin: 10px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+/* TABLICA */
+
+
+table {
+    margin: 7%;
+    width: 86%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background-color: #b9d4c9;
+}
+
+/* NASLOV U DONJEM LIJEVOM KUTU SLIKE*/
+
+.container {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.header-white-box {
+  background-color: white;
+  font-size: x-large;
+  font-weight: bold;
+  padding: 15px;
+  padding-left: 20px;
+  padding-right: 25px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+/* CITAT */
+
+pre {
+  margin-top: 50px;
+  margin-bottom: 70px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-style: italic;
+  font-size: 29px;
+}
+
+.author-desc {
+  width: 60%;
+  font-size: medium;
+  font-style: italic;
+}
+
+/* SLIDE SHOW */
+
+
+#slideshow {
+  text-align: center;
+  overflow: hidden;
+  height: 600px;
+  width: 1100px;
+  margin: 60px;
+  background-color: #b8b8b8;
+}
+
+.slide-wrapper {
+  width: 4400px;
+  animation: slide 18s ease infinite;
+}
+
+.slide {
+  float: left;
+  height: 510px;
+  width: 1100px;
+}
+
+.slide:nth-child(1) {
+  background: #D93B65;
+}
+
+.slide:nth-child(2) {
+  background: #037E8C;
+}
+
+.slide:nth-child(3) {
+  background: #36BF66;
+}
+
+.slide:nth-child(4) {
+  background: #D9D055;
+}
+
+.slide-number {
+  color: #000;
+  text-align: center;
+  font-size: 10em;
+}
+
+@keyframes slide {
+  20% {margin-left: 0px;}
+  30% {margin-left: -1100px;}
+  50% {margin-left: -1100px;}
+  60% {margin-left: -2200px;}
+  70% {margin-left: -2200px;}
+  80% {margin-left: -3300px;}
+  90% {margin-left: -3300px;}
+}
+
+
+/* NAVIGACIJSKA TRAKA */
+
+ul {
+  z-index: 1;
+    list-style-type: none;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    text-transform: uppercase;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #21AA71;
+    
+    font-size: 14px;
+    font-weight: bold;
+  }
+  
+  li {
+    float: left;
+  }
+  
+  li a, .dropbtn {
+    display: block;
+    color: rgb(0, 0, 0);
+    text-align: center;
+    padding: 16px 18px;
+    text-decoration: none;
+  }
+
+  li a:hover, .dropdown:hover .dropbtn {
+    color: #9bd4bd;
+  }
+  
+  li.dropdown {
+    display: inline-block;
+  }
+  
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+  }
+  
+  .dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+  }
+  
+  .dropdown-content a:hover {background-color: #f1f1f1;}
+  
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+
+  .sticky {
+    position: fixed;
+    top: 0;
+    width: 66%;
+  }
+  
+  .sticky + .content {
+    padding-top: 60px;
+  }
+
+  .active {
+    background-color: #303030;
+  }
+
+  li.active a {
+    color: white;
+}

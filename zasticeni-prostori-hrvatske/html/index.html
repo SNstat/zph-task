@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Početna</title>
+    <script src="../scripts/main.js"></script> 
+    <script src="../scripts/scripts.js"></script>
+    <link rel="stylesheet" href="../assets/styles/style.css">
+    <link rel="icon" type="image/x-icon" href="../assets/img/miscelaneous/icon.ico">
+    <style>
+      #txtHint {
+        margin-bottom: 100px;
+      }
+
+      #option {
+        margin-left: 70px;
+        font-size: large;
+      }
+    </style>
+
+    <script>
+      function pretrazi(upisano) {
+            if (upisano == "") {
+                document.getElementById("rezultat_pretrage").innerHTML = "<b>...</b>";
+                return;
+            } else {
+                var xmlhttp;
+                if (window.XMLHttpRequest) {
+                    xmlhttp = new XMLHttpRequest();
+                } else {
+                    xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+                }
+                xmlhttp.onreadystatechange = function() {
+                    if (this.readyState == 4 && this.status == 200) {
+                        document.getElementById("rezultat_pretrage").innerHTML = this.responseText;
+                    }
+                };
+                xmlhttp.open("GET", "getdata.php?q=" + upisano, true); // Removed the 's' parameter
+                xmlhttp.send();
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="main">
+      <custom-header></custom-header>
+      <custom-navbar></custom-navbar>
+     
+          <div class="container">
+            <img src="../assets/img/pocetna/np_plitvicka.jpeg" alt="under-header-img" id="under-header-img">
+            <div class="header-white-box">Početna stranica</div>
+          </div>
+        
+          <div class="div-container">
+            <div class="div-right">
+              <h3>Nacionalni parkovi</h3>
+              <p><b>Nacionalni parkovi</b> predstavljaju posebna zaštićena područja koja su manja od nacionalnih parkova, ali i dalje imaju veliki značaj za očuvanje prirodnih ljepota i biološke raznolikosti. Npr. NP Plitvička jezera, NP Sjeverni Velebit, NP Brijuni i mnogi drugi.</p>
+              <a href="nacionalni-parkovi.html"><button class="img-btn-center btn-center" role="button">VIŠE</button></a>
+            </div>
+  
+          <div class="div-left">
+              <img src="../assets/img/pocetna/np_plitvicka_jezera.jpg" alt="lastavica" style="width: 100%;">
+          </div>
+          </div>
+
+          <div class="div-container">
+            <div class="div-left">
+              <h3>Parkovi prirode</h3>
+              <p><b>Parkovi prirode</b> predstavljaju posebna zaštićena područja koja su manja od nacionalnih parkova, ali i dalje imaju veliki značaj za očuvanje prirodnih ljepota i biološke raznolikosti. Npr. PP Kopački rit, PP Lonjsko polje, PP Vransko jezero itd.</p>
+              <a href="parkovi-prirode.html"><button class="img-btn-center btn-center" role="button">VIŠE</button></a>
+            </div>
+          <div class="div-right">
+              <img src="../assets/img/pocetna/lastavica.jpg" alt="lastavica" style="width: 100%;">
+          </div>
+          </div>
+
+          <hr>
+
+          <div class="div-container">
+            <div class="div-left">
+              <img src="../assets/img/pocetna/tin_ujevic.jpg" alt="tin_ujevic" style="width: 100%;">
+            </div>
+            <div class="div-right">
+              <pre>
+"Pogledaj kako zemlja nebo ljubi,
+kako rijeka moli i kako planina grli.
+Ljepota naše prirode je očaravajuća,
+izvor inspiracije za dušu."
+              </pre>
+              <h2>
+                Tin Ujević
+              </h2>
+              <p class="author-desc">- Tin Ujević (1891-1955) je bio istaknuti hrvatski pjesnik i književnik čija je poezija ostavila značajan utjecaj na hrvatsku književnost 20. stoljeća. Njegova lirika obuhvaćala je širok spektar tema, od ljubavi i prirode do introspektivnih razmišljanja i filozofskih motiva. </p>
+            </div>
+          </div>
+
+          <div class="spacerX2"></div>
+          <hr>
+          <div class="spacerX2"></div>
+          <div class="div-container">
+            <h3 style="margin-left: 75px; font-size: 23px;">Lista kategorija zaštićenih područja u Hrvatskoj</h3>
+            <table>
+              <tr>
+                  <th>Naziv kategorije</th>
+                  <th colspan="2">Namjena</th>
+                  <th>Broj proglašenih područja</th>
+                  <th>Površina (km2)</th>
+              </tr>
+              <tr>
+                  <td>Strogi rezervat</td>
+                  <td colspan="2">očuvanje izvorne prirode te praćenje stanja prirode te obrazovanje</td>
+                  <td>2</td>
+                  <td>24,13</td>
+              </tr>
+              <tr>
+                  <td>Nacionalni park</td>
+                  <td colspan="2">očuvanje izvornih prirodnih
+                    i krajobraznih vrijednosti, znanstvena,
+                    kulturna, odgojno-obrazovna i rekreativna</td>
+                  <td>8</td>
+                  <td>966,66</td>
+              </tr>
+              <tr>
+                <td>Park prirode</td>
+                <td colspan="2">zaštita bioraznolikosti,
+                  georaznolikosti i krajobrazne raznolikosti, odgojno-obrazovna, kulturno-povijesna, turističko-rekreacijska namjena</td>
+                <td>12</td>
+                <td>4.023,42</td>
+            </tr>
+              <tr>
+                <td>Posebni rezervat</td>
+                <td colspan="2">očuvanje radi svoje jedinstvenosti,
+                  rijetkosti ili reprezentativnosti,
+                  a osobitog je znanstvenog značenja</td>
+                <td>79</td>
+                <td>396,61</td>
+            </tr>
+              <tr>
+                <td>Spomenik prirode</td>
+                <td colspan="2">ekološka, znanstvena, estetska ili odgojno-obrazovna</td>
+                <td>79</td>
+                <td>0,02</td>
+            </tr>
+              <tr>
+                <td>Park-šuma</td>
+                <td colspan="2">očuvanje prirodne ili sađene šume veće krajobrazne vrijednosti,
+                  odmor i rekreacija</td>
+                <td>27</td>
+                <td>0,39</td>
+            </tr>
+          </table>
+          </div>
+
+          <div class="div-container" style="margin-left: 5%;">
+            <h3 style="margin-left: 4%;">Unesite naziv ili dio naziva zaštićenog područja za pretragu</h3>
+            <div style="margin: 20px;">
+              <input onkeyup="pretrazi(this.value)" />
+            <br/><br/>
+            <div id="rezultat_pretrage"><b>...</b></div>
+            </div>
+          </div>
+
+
+
+          
+          <div class="divider">
+
+          </div>
+        </div>
+
+
+
+
+        </div>
+
+    <custom-footer></custom-footer>    
+
+</body>
+</html>

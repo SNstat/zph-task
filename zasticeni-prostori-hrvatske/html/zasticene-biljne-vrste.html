@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaštićene biljne vrste</title>
+    <link rel="stylesheet" href="../assets/styles/style.css">
+    <link rel="icon" type="image/x-icon" href="../assets/img/miscelaneous/icon.ico">
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/scripts.js"></script>
+
+  <style>
+    .btn-slideshow {
+    font-size: 30px;
+    display: block;
+    margin: 5px 5px;
+    padding: 8px 14px;
+    background-color: #0ac275;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+    margin-top: 20%;
+  }
+  
+  .btn-slideshow:hover {
+    background-color: #077547;
+  }
+
+  </style>
+
+</head>
+<body>
+    <div class="main">
+
+      <custom-header></custom-header>
+      <custom-navbar></custom-navbar>
+
+      <div class="container">
+        <img src="../assets/img/zasticene-biljne-vrste/biljke.jpg" alt="under-header-img" id="under-header-img">
+        <div class="header-white-box">Zaštićene biljne vrste</div>
+      </div>
+
+
+      <div class="div-container">
+        <div class="div-right">
+          <h3>Zaštićene biljne vrste</h3>
+          <p>Hrvatska je prepoznata kao zemlja bogata biljnom raznolikošću, s velikim brojem endemičnih vrsta koje se ne mogu naći nigdje drugdje na svijetu. Stoga je zaštita biljnih vrsta od izuzetne važnosti za očuvanje biološke raznolikosti u zemlji. U Hrvatskoj postoji niz zaštićenih područja namijenjenih očuvanju biljnih vrsta. Nacionalni parkovi, poput Plitvičkih jezera, Krke i Brijuna, pružaju sigurno stanište za mnoge ugrožene biljke. Parkovi prirode, poput Parka prirode Papuk ili Lonjskog polja, također igraju ključnu ulogu u zaštiti biljnog svijeta. </p>
+        </div>
+
+      <div class="div-left">
+        <button style="float: left;" onclick="FunctionBtn1()" class="btn-slideshow"><</button>
+        <img src="../assets/img/zasticene-biljne-vrste/slideshow/img1.jpg" alt="slika" id="img" style="width: 70%; margin-left: 4%; max-height: 500px;">
+        <button style="float: right;" onclick="FunctionBtn2()" class="btn-slideshow">></button>
+      </div>
+      </div>
+
+      <div class="div-container">
+        <div class="div-left">
+          <p>            Neki od najpoznatijih <b>endemičnih</b> biljnih vrsta u Hrvatskoj uključuju žutu peruniku, šafran, velebitsku degeniju, dalmatinski božur, istarski zvončić i ilirski ljiljan. Ove vrste su zakonom zaštićene i strogo je zabranjeno njihovo branje ili oštećivanje Uz to, postoje i brojni projekti i inicijative usmjereni na obnavljanje populacija ugroženih biljaka. Ovi programi uključuju sakupljanje sjemena, uzgoj u botaničkim vrtovima i vraćanje biljaka u njihova prirodna staništa.</p>
+        </p>
+        <a href="https://croatia.hr/hr-hr/priroda/zasticene-biljke-u-hrvatskoj"><button class="img-btn-center btn-center" role="button">VIŠE</button></a>
+
+        </div>
+
+      <div class="div-left">
+        <img src="../assets/img/zasticene-biljne-vrste/biljke.png" alt="" style="width: 90%;">
+      </div>
+      </div>
+
+
+    </div>
+
+    <custom-footer></custom-footer>
+
+    
+
+    <script>
+      var counter = 1;
+
+function FunctionBtn1() {
+    counter--;
+    if (counter == 0) {
+        counter = 4;
+    }
+    SlideShow();
+}
+
+function FunctionBtn2() {
+    counter++;
+    if (counter == 5) {
+        counter = 1;
+    }
+    SlideShow();
+}
+
+function SlideShow() {
+    var src = "";
+
+    src = "../assets/img/zasticene-biljne-vrste/slideshow/img" + counter + ".jpg";
+
+    document.getElementById('img').src = src;
+}
+    </script>
+</body>
+</html>
