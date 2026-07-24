@@ -1,1 +1,1 @@
-High school project for a web development lecture
+High school project for a web development class. Stored for safekeeping.
